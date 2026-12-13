@@ -1,49 +1,64 @@
-// Who is calling? The browser sends the Supabase access token in the
-// Authorization header; we ask Supabase who it belongs to.
+import { useEffect, useState } from "react";
+import { createClient, type Session } from "@supabase/supabase-js";
 
-export interface AppUser {
-	id: string;
-	email: string;
-	name?: string;
+const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+
+export const authConfigured = Boolean(url && anonKey);
+
+export const supabase = createClient(url ?? "https://example.supabase.co", anonKey ?? "missing-key", {
+	auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+});
+
+let current: Session | null = null;
+
+/** The access token for API calls, refreshed by supabase-js when it expires. */
+export async function accessToken(): Promise<string | null> {
+	const { data } = await supabase.auth.getSession();
+	current = data.session;
+	return data.session?.access_token ?? null;
 }
 
-const SUPABASE_URL = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
-const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY ?? process.env.VITE_SUPABASE_ANON_KEY;
-
-// Small in-memory cache so one page load (several API calls) checks the token once.
-const cache = new Map<string, { user: AppUser; until: number }>();
-const TTL_MS = 60_000;
-
-export async function getUser(c: any): Promise<AppUser | null> {
-	// Local testing only: never set DEV_USER_ID on the real site.
-	if (process.env.DEV_USER_ID && !process.env.VERCEL) {
-		return { id: process.env.DEV_USER_ID, email: process.env.DEV_USER_EMAIL ?? "dev@example.com" };
-	}
-
-	const header: string | undefined = c.req.header("authorization");
-	if (!header || !header.startsWith("Bearer ")) return null;
-	const token = header.slice(7).trim();
-	if (!token || !SUPABASE_URL || !SUPABASE_ANON_KEY) return null;
-
-	const hit = cache.get(token);
-	if (hit && hit.until > Date.now()) return hit.user;
-
-	try {
-		const r = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
-			headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}` },
+/** The current session: undefined while loading, null when signed out. */
+export function useSession(): Session | null | undefined {
+	const [session, setSession] = useState<Session | null | undefined>(undefined);
+	useEffect(() => {
+		let live = true;
+		supabase.auth.getSession().then(({ data }) => {
+			if (live) {
+				current = data.session;
+				setSession(data.session);
+			}
 		});
-		if (!r.ok) return null;
-		const u = await r.json();
-		if (!u?.id) return null;
-		const meta = u.user_metadata ?? {};
-		const user: AppUser = { id: String(u.id), email: u.email ?? "", name: meta.full_name ?? meta.name ?? undefined };
-		cache.set(token, { user, until: Date.now() + TTL_MS });
-		if (cache.size > 500) {
-			const now = Date.now();
-			for (const [k, v] of cache) if (v.until < now) cache.delete(k);
-		}
-		return user;
-	} catch {
-		return null;
-	}
+		const { data: sub } = supabase.auth.onAuthStateChange((_event, s) => {
+			current = s;
+			setSession(s);
+		});
+		return () => {
+			live = false;
+			sub.subscription.unsubscribe();
+		};
+	}, []);
+	return session;
 }
+
+export function currentUser() {
+	return current?.user ?? null;
+}
+
+export async function signOut() {
+	await supabase.auth.signOut();
+	window.location.assign("/");
+}
+
+// Every request to our own API carries the signed-in user's token.
+const nativeFetch = window.fetch.bind(window);
+window.fetch = async (input: RequestInfo | URL, init?: RequestInit) => {
+	const href = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+	const sameOriginApi = href.startsWith("/app-api") || href.startsWith(`${window.location.origin}/app-api`);
+	if (!sameOriginApi) return nativeFetch(input, init);
+	const token = await accessToken();
+	const headers = new Headers(init?.headers ?? (input instanceof Request ? input.headers : undefined));
+	if (token) headers.set("Authorization", `Bearer ${token}`);
+	return nativeFetch(input, { ...init, headers });
+};
