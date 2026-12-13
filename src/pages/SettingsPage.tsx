@@ -75,21 +75,6 @@ export default function SettingsPage() {
 						))}
 					</RadioGroup>
 				</div>
-				<div className="space-y-3">
-					<Label>{t("theme")}</Label>
-					<RadioGroup value={theme} onValueChange={setTheme}>
-						{[
-							{ v: "system", l: t("theme_system") },
-							{ v: "light", l: t("theme_light") },
-							{ v: "dark", l: t("theme_dark") },
-						].map((o) => (
-							<div key={o.v} className="flex items-center gap-2">
-								<RadioGroupItem value={o.v} id={`theme-${o.v}`} />
-								<Label htmlFor={`theme-${o.v}`}>{o.l}</Label>
-							</div>
-						))}
-					</RadioGroup>
-				</div>
 				<Button type="submit" variant="primary" isLoading={busy}>
 					{t("save")}
 				</Button>

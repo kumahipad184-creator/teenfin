@@ -19,13 +19,9 @@ import SettingsPage from "./pages/SettingsPage";
 import WelcomePage from "./pages/WelcomePage";
 import AuthPage from "./pages/AuthPage";
 
-function applyTheme(theme: string) {
-	const root = document.documentElement;
-	if (theme === "light" || theme === "dark") {
-		root.dataset.scheme = theme;
-	} else {
-		root.dataset.scheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-	}
+function applyTheme(_theme?: string) {
+	// The site always uses the light pink theme.
+	document.documentElement.dataset.scheme = "light";
 }
 
 function ScrollTop() {

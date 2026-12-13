@@ -6,26 +6,26 @@
 @theme static {
 	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-	--color-background: #f8f7f3;
+	--color-background: #fff7fa;
 	--color-surface: #ffffff;
 	--color-raised: #ffffff;
-	--color-inset: rgb(28 25 23 / 0.05);
-	--color-hero: #f1efe9;
+	--color-inset: rgb(214 63 120 / 0.06);
+	--color-hero: #fde6ef;
 	--color-primary: oklch(21.6% 0.006 56.043);
 	--color-secondary: oklch(44.4% 0.011 73.639);
 	--color-tertiary: oklch(55.3% 0.013 58.071);
-	--color-border-weak: #eeece6;
-	--color-border: #e5e2da;
+	--color-border-weak: #fbe8ef;
+	--color-border: #f5d6e2;
 	--color-border-strong: rgb(28 25 23 / 0.3);
 
-	--color-accent: #2d6a4f;
+	--color-accent: #e0568a;
 	--color-accent-fg: #ffffff;
-	--color-accent-ink: #2d6a4f;
-	--color-accent-soft: #e4f1ea;
-	--color-btn: #2d6a4f;
+	--color-accent-ink: #b8285f;
+	--color-accent-soft: #fde4ee;
+	--color-btn: #d63f78;
 	--color-btn-fg: #ffffff;
-	--color-btn-hover: #24563f;
-	--color-focus-ring: #2d6a4f;
+	--color-btn-hover: #c02f67;
+	--color-focus-ring: #e0568a;
 
 	--color-success: #2f9e6b;
 	--color-success-ink: #1d7a4f;
@@ -47,10 +47,10 @@
 	--color-identity-7-weak: #fdf3c7; --color-identity-7-ink: #a16207;
 	--color-identity-8-weak: #e8eaf0; --color-identity-8-ink: #475569;
 
-	--color-illus-mint-1: #e3f3ea;
-	--color-illus-mint-2: #b5dfc8;
-	--color-illus-mint-3: #79bf9b;
-	--color-illus-mint-4: #4f9c77;
+	--color-illus-mint-1: #fde4ee;
+	--color-illus-mint-2: #f9bfd5;
+	--color-illus-mint-3: #ef8fb3;
+	--color-illus-mint-4: #d63f78;
 	--color-illus-gold-1: #f6e3a1;
 	--color-illus-gold-2: #d2ad52;
 	--color-illus-gold-3: #9c7a2e;
