@@ -2,6 +2,7 @@ import React from "react";
 import { NavLink, Link } from "react-router-dom";
 import { Home, GraduationCap, Trophy, User, Flame, Globe, ArrowUpRight } from "lucide-react";
 import { ProfileMenu } from "./ProfileMenu";
+import { Assistant } from "./Assistant";
 import { useI18n, type Lang } from "../lib/i18n";
 import type { Stats, NextLesson } from "../lib/api";
 import { Logo } from "../lib/ui";
@@ -82,6 +83,8 @@ export function Shell({
 			</header>
 
 			<main className="min-w-0 pb-24 md:pb-12">{children}</main>
+
+			<Assistant />
 
 			<nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border-weak bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
 				{items.map((it) => (

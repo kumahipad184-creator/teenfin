@@ -165,6 +165,27 @@ const dict = {
 	auth_check_email: { ru: "Мы отправили письмо со ссылкой для подтверждения. Открой его, чтобы войти.", en: "We sent you a confirmation link. Open it to sign in." },
 	auth_bad_login: { ru: "Неверная почта или пароль.", en: "Wrong email or password." },
 	auth_sign_out: { ru: "Выйти", en: "Sign out" },
+	// AI assistant
+	ai_button: { ru: "Спросить ИИ", en: "Ask AI" },
+	ai_title: { ru: "ИИ-помощник TeenFin", en: "TeenFin AI assistant" },
+	ai_subtitle: { ru: "Отвечает на вопросы о деньгах и уроках", en: "Answers questions about money and lessons" },
+	ai_left: { ru: "Осталось сегодня", en: "Left today" },
+	ai_hello: { ru: "Привет! Я помогу разобраться с деньгами: бюджет, накопления, банки, мошенники. Спроси что угодно или выбери вопрос:", en: "Hi! I can help with money: budgets, saving, banks, scams. Ask anything or pick a question:" },
+	ai_hello_lesson: { ru: "Привет! Я вижу, что ты на уроке. Могу объяснить сложное место, привести пример или помочь с упражнением:", en: "Hi! I see you're on a lesson. I can explain a tricky part, give an example or help with the exercise:" },
+	ai_s_save: { ru: "Как накопить на телефон за 150 000 ₸?", en: "How can I save for a 150,000 ₸ phone?" },
+	ai_s_budget: { ru: "Помоги составить бюджет на 20 000 ₸ в месяц", en: "Help me budget 20,000 ₸ a month" },
+	ai_s_scam: { ru: "Как понять, что мне пишет мошенник?", en: "How can I tell if a message is a scam?" },
+	ai_s_lesson_explain: { ru: "Объясни главную мысль урока простыми словами", en: "Explain the main idea of this lesson simply" },
+	ai_s_lesson_example: { ru: "Приведи пример из жизни подростка", en: "Give me an example from a teen's life" },
+	ai_s_lesson_quiz: { ru: "Задай мне вопрос, чтобы проверить себя", en: "Ask me a question to test myself" },
+	ai_placeholder: { ru: "Напиши вопрос…", en: "Type a question…" },
+	ai_send: { ru: "Отправить", en: "Send" },
+	ai_close: { ru: "Закрыть", en: "Close" },
+	ai_new_chat: { ru: "Новый чат", en: "New chat" },
+	ai_disclaimer: { ru: "ИИ может ошибаться. Никогда не пиши сюда данные карты, пароли и коды из СМС.", en: "AI can make mistakes. Never type card details, passwords or SMS codes here." },
+	ai_limit: { ru: "На сегодня сообщения закончились. Возвращайся завтра!", en: "You've used today's messages. Come back tomorrow!" },
+	ai_not_configured: { ru: "Помощник ещё не подключён. Нужно добавить ключ ИИ в настройках сайта.", en: "The assistant isn't connected yet: an AI key needs to be added in the site settings." },
+	ai_error: { ru: "Не получилось получить ответ. Попробуй ещё раз.", en: "Couldn't get an answer. Please try again." },
 } as const;
 
 export type Key = keyof typeof dict;

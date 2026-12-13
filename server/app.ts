@@ -3,6 +3,7 @@
 import { Hono } from "hono";
 import { sql } from "./db.js";
 import { getUser, type AppUser } from "./auth.js";
+import { registerAssistant } from "./assistant.js";
 
 const app = new Hono();
 
@@ -303,6 +304,8 @@ app.get("/app-api/achievements", async (c) => {
 		ORDER BY a.position`;
 	return c.json(rows);
 });
+
+registerAssistant(app, ensureUser);
 
 app.get("/app-api/health", (c) => c.json({ ok: true }));
 
