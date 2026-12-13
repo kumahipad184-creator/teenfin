@@ -7,7 +7,7 @@ if (!url) console.warn("DATABASE_URL is not set");
 // prepare: false — required by Supabase's connection pooler (port 6543).
 export const sql = postgres(url ?? "postgres://localhost/teenfin", {
 	prepare: false,
-	max: 3,
+	max: Number(process.env.DB_POOL_MAX ?? 5),
 	idle_timeout: 20,
 	connect_timeout: 10,
 	types: {

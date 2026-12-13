@@ -51,11 +51,11 @@ async function ensureUser(c: any): Promise<UserRow | null> {
 }
 
 async function stats(userId: string) {
-	const [x] = await sql`SELECT COALESCE(SUM(amount),0)::int AS xp FROM xp_events WHERE user_id = ${userId}`;
-	const dayRows = await sql`
+	const xQ = sql`SELECT COALESCE(SUM(amount),0)::int AS xp FROM xp_events WHERE user_id = ${userId}`;
+	const daysQ = sql`
 		SELECT DISTINCT (created_at AT TIME ZONE ${TZ})::date::text AS d FROM xp_events WHERE user_id = ${userId} ORDER BY d DESC LIMIT 400`;
-	const [{ today }] = await sql`SELECT (NOW() AT TIME ZONE ${TZ})::date::text AS today`;
-	const [counts] = await sql`
+	const todayQ = sql`SELECT (NOW() AT TIME ZONE ${TZ})::date::text AS today`;
+	const countsQ = sql`
 		SELECT
 			(SELECT COUNT(*)::int FROM lesson_completions WHERE user_id = ${userId}) AS lessons_completed,
 			(SELECT COUNT(DISTINCT lesson_id)::int FROM quiz_attempts WHERE user_id = ${userId}) AS quizzes_taken,
@@ -66,6 +66,7 @@ async function stats(userId: string) {
 			(SELECT COUNT(*)::int FROM lessons) AS lessons_total,
 			(SELECT COALESCE(ROUND(AVG(best) * 100), 0)::int FROM (
 				SELECT MAX(correct_count::numeric / NULLIF(total,0)) AS best FROM quiz_attempts WHERE user_id = ${userId} GROUP BY lesson_id) b) AS avg_best_pct`;
+	const [[x], dayRows, [{ today }], [counts]] = await Promise.all([xQ, daysQ, todayQ, countsQ]);
 	const days = dayRows.map((r: any) => r.d as string);
 	return { xp: x.xp as number, ...levelInfo(x.xp), streak: streakFrom(days, today), activeToday: days[0] === today, ...counts };
 }
@@ -117,9 +118,8 @@ async function checkAchievements(userId: string) {
 app.get("/app-api/profile", async (c) => {
 	const user = await ensureUser(c);
 	if (!user) return c.json({ user: null });
-	const s = await stats(user.id);
 	// Continue learning: first published lesson not yet fully done (read + quiz)
-	const [next] = await sql`
+	const nextQ = sql`
 		SELECT l.id, l.title_ru, l.title_en, m.position AS module_position, l.position,
 			EXISTS (SELECT 1 FROM lesson_completions lc WHERE lc.lesson_id = l.id AND lc.user_id = ${user.id}) AS read
 		FROM lessons l JOIN modules m ON m.id = l.module_id
@@ -127,6 +127,7 @@ app.get("/app-api/profile", async (c) => {
 			EXISTS (SELECT 1 FROM lesson_completions lc WHERE lc.lesson_id = l.id AND lc.user_id = ${user.id})
 			AND EXISTS (SELECT 1 FROM quiz_attempts qa WHERE qa.lesson_id = l.id AND qa.user_id = ${user.id}))
 		ORDER BY m.position, l.position LIMIT 1`;
+	const [s, [next]] = await Promise.all([stats(user.id), nextQ]);
 	return c.json({ user, stats: s, next: next ?? null });
 });
 
@@ -159,14 +160,15 @@ app.get("/app-api/activity", async (c) => {
 app.get("/app-api/academy", async (c) => {
 	const user = await ensureUser(c);
 	const uid = user?.id ?? "";
-	const modules = await sql`SELECT id, position, slug, title_ru, title_en, description_ru, description_en, icon FROM modules ORDER BY position`;
-	const lessons = await sql`
+	const modulesQ = sql`SELECT id, position, slug, title_ru, title_en, description_ru, description_en, icon FROM modules ORDER BY position`;
+	const lessonsQ = sql`
 		SELECT l.id, l.module_id, l.position, l.title_ru, l.title_en, l.summary_ru, l.summary_en, l.minutes, l.published,
 			EXISTS (SELECT 1 FROM lesson_completions lc WHERE lc.lesson_id = l.id AND lc.user_id = ${uid}) AS read,
 			(SELECT MAX(correct_count) FROM quiz_attempts qa WHERE qa.lesson_id = l.id AND qa.user_id = ${uid}) AS best_correct,
 			(SELECT COUNT(*)::int FROM quiz_questions qq WHERE qq.lesson_id = l.id) AS question_count,
 			COALESCE((SELECT submitted FROM exercise_responses er WHERE er.lesson_id = l.id AND er.user_id = ${uid}), false) AS exercise_submitted
 		FROM lessons l ORDER BY l.module_id, l.position`;
+	const [modules, lessons] = await Promise.all([modulesQ, lessonsQ]);
 	return c.json(modules.map((m: any) => ({ ...m, lessons: lessons.filter((l: any) => l.module_id === m.id) })));
 });
 

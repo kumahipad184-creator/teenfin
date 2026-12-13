@@ -1,14 +1,26 @@
 import { useEffect, useState } from "react";
-import { createClient, type Session } from "@supabase/supabase-js";
+import { AuthClient, type Session } from "@supabase/auth-js";
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
 const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
 
 export const authConfigured = Boolean(url && anonKey);
 
-export const supabase = createClient(url ?? "https://example.supabase.co", anonKey ?? "missing-key", {
-	auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+// Only the auth part of Supabase is needed in the browser (keeps the site light).
+const baseUrl = url ?? "https://example.supabase.co";
+const key = anonKey ?? "missing-key";
+const auth = new AuthClient({
+	url: `${baseUrl}/auth/v1`,
+	headers: { apikey: key, Authorization: `Bearer ${key}` },
+	// Same storage key supabase-js used, so people stay signed in.
+	storageKey: `sb-${new URL(baseUrl).hostname.split(".")[0]}-auth-token`,
+	persistSession: true,
+	autoRefreshToken: true,
+	detectSessionInUrl: true,
+	flowType: "implicit",
 });
+
+export const supabase = { auth };
 
 let current: Session | null = null;
 

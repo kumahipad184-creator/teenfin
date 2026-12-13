@@ -8,14 +8,14 @@ import { useProfile, send } from "./lib/api";
 import { useSession } from "./lib/auth";
 import { Skeleton } from "./lib/ui";
 import DashboardPage from "./pages/DashboardPage";
-import AcademyPage from "./pages/AcademyPage";
-import ModulePage from "./pages/ModulePage";
-import LessonPage from "./pages/LessonPage";
-import QuizPage from "./pages/QuizPage";
-import ExercisePage from "./pages/ExercisePage";
-import AchievementsPage from "./pages/AchievementsPage";
-import ProfilePage from "./pages/ProfilePage";
-import SettingsPage from "./pages/SettingsPage";
+const AcademyPage = React.lazy(() => import("./pages/AcademyPage"));
+const ModulePage = React.lazy(() => import("./pages/ModulePage"));
+const LessonPage = React.lazy(() => import("./pages/LessonPage"));
+const QuizPage = React.lazy(() => import("./pages/QuizPage"));
+const ExercisePage = React.lazy(() => import("./pages/ExercisePage"));
+const AchievementsPage = React.lazy(() => import("./pages/AchievementsPage"));
+const ProfilePage = React.lazy(() => import("./pages/ProfilePage"));
+const SettingsPage = React.lazy(() => import("./pages/SettingsPage"));
 import WelcomePage from "./pages/WelcomePage";
 import AuthPage from "./pages/AuthPage";
 
@@ -92,6 +92,7 @@ function SignedIn({ langOverride, setLangOverride }: { langOverride: Lang | null
 			) : (
 				<Shell stats={data.stats} next={data.next} onLang={setLang}>
 					<ScrollTop />
+					<React.Suspense fallback={<Loading />}>
 					<Routes>
 						<Route path="/" element={<DashboardPage />} />
 						<Route path="/academy" element={<AcademyPage />} />
@@ -104,6 +105,7 @@ function SignedIn({ langOverride, setLangOverride }: { langOverride: Lang | null
 						<Route path="/settings" element={<SettingsPage />} />
 						<Route path="*" element={<DashboardPage />} />
 					</Routes>
+					</React.Suspense>
 				</Shell>
 			)}
 		</LangProvider>
