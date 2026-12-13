@@ -4,7 +4,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { Toaster } from "./components/Toast";
 import { Shell } from "./components/Shell";
 import { LangProvider, type Lang } from "./lib/i18n";
-import { useProfile, send } from "./lib/api";
+import { useProfile, send, get } from "./lib/api";
 import { useSession } from "./lib/auth";
 import { Skeleton } from "./lib/ui";
 import DashboardPage from "./pages/DashboardPage";
@@ -61,6 +61,21 @@ function SignedIn({ langOverride, setLangOverride }: { langOverride: Lang | null
 	useEffect(() => {
 		if (user) applyTheme(user.theme);
 	}, [user?.theme]);
+
+	// Warm up the other tabs in the background so they open instantly.
+	const userId = user?.id;
+	useEffect(() => {
+		if (!userId) return;
+		const t = window.setTimeout(() => {
+			qc.prefetchQuery({ queryKey: ["academy"], queryFn: () => get("/app-api/academy") });
+			qc.prefetchQuery({ queryKey: ["achievements"], queryFn: () => get("/app-api/achievements") });
+			import("./pages/AcademyPage");
+			import("./pages/LessonPage");
+			import("./pages/AchievementsPage");
+			import("./pages/ProfilePage");
+		}, 800);
+		return () => window.clearTimeout(t);
+	}, [userId]);
 
 	useEffect(() => {
 		document.documentElement.lang = lang;

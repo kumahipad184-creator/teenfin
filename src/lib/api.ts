@@ -84,7 +84,7 @@ export type Achievement = {
 
 export type NewAchievement = { code: string; title_ru: string; title_en: string; icon: string };
 
-const get = async (url: string) => {
+export const get = async (url: string) => {
 	const r = await fetch(url);
 	if (!r.ok) throw new Error(String(r.status));
 	return r.json();
