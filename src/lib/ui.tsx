@@ -26,15 +26,9 @@ const ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
 };
 
 export function Logo({ size = "md" }: { size?: "md" | "lg" }) {
-	const box = size === "lg" ? "size-10 rounded-xl" : "size-8 rounded-lg";
 	return (
-		<Link to="/" className="flex items-center gap-2" aria-label="TeenFin">
-			<span className={`flex items-center justify-center bg-accent text-accent-fg ${box}`}>
-				<TrendingUp className={size === "lg" ? "size-6" : "size-5"} strokeWidth={2.5} />
-			</span>
-			<span className={`font-bold tracking-tight ${size === "lg" ? "text-2xl" : "text-xl"}`}>
-				Teen<span className="text-accent-ink">Fin.</span>
-			</span>
+		<Link to="/" className="flex shrink-0 items-center" aria-label="TeenFin">
+			<img src="/logo.png" alt="TeenFin" className={`${size === "lg" ? "h-16" : "h-12"} w-auto select-none`} draggable={false} />
 		</Link>
 	);
 }

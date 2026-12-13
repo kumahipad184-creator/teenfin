@@ -45,9 +45,7 @@ export default function DashboardPage() {
 							{t("hero_pill")}
 						</span>
 						<h1 className="mt-6 font-bold tracking-tight">
-							<span className="block text-[3.25rem] leading-none md:text-[5.5rem]">
-								Teen<span className="text-accent-ink">Fin.</span>
-							</span>
+							<img src="/logo.png" alt="TeenFin" className="-ml-2 block h-28 w-auto md:h-40" draggable={false} />
 							<span className="mt-3 block text-4xl leading-[1.05] md:text-[3.75rem]">{t("hero_line1")}</span>
 							<span className="block text-4xl leading-[1.1] text-accent-ink md:text-[3.75rem]">{t("hero_line2")}</span>
 						</h1>
