@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+/* TeenFin design tokens — the palette from the Glide version ("modern"
+   register, accent #2d6a4f). Light values live in @theme; dark overrides are
+   scoped by <html data-scheme="dark">, which App sets from the user's theme. */
+@theme static {
+	--font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+	--color-background: #f8f7f3;
+	--color-surface: #ffffff;
+	--color-raised: #ffffff;
+	--color-inset: rgb(28 25 23 / 0.05);
+	--color-hero: #f1efe9;
+	--color-primary: oklch(21.6% 0.006 56.043);
+	--color-secondary: oklch(44.4% 0.011 73.639);
+	--color-tertiary: oklch(55.3% 0.013 58.071);
+	--color-border-weak: #eeece6;
+	--color-border: #e5e2da;
+	--color-border-strong: rgb(28 25 23 / 0.3);
+
+	--color-accent: #2d6a4f;
+	--color-accent-fg: #ffffff;
+	--color-accent-ink: #2d6a4f;
+	--color-accent-soft: #e4f1ea;
+	--color-btn: #2d6a4f;
+	--color-btn-fg: #ffffff;
+	--color-btn-hover: #24563f;
+	--color-focus-ring: #2d6a4f;
+
+	--color-success: #2f9e6b;
+	--color-success-ink: #1d7a4f;
+	--color-success-weak: #e3f4ea;
+	--color-warning: #d9961a;
+	--color-warning-ink: #a35f00;
+	--color-warning-weak: #fcefd6;
+	--color-error: #d64545;
+	--color-error-ink: #b42318;
+	--color-error-weak: #fde8e7;
+	--color-info: #2f6fd6;
+
+	--color-identity-1-weak: #e0ecff; --color-identity-1-ink: #1d4ed8;
+	--color-identity-2-weak: #fde7d7; --color-identity-2-ink: #c2410c;
+	--color-identity-3-weak: #e4f5e9; --color-identity-3-ink: #15803d;
+	--color-identity-4-weak: #f3e8ff; --color-identity-4-ink: #7e22ce;
+	--color-identity-5-weak: #fde4ef; --color-identity-5-ink: #be185d;
+	--color-identity-6-weak: #def4f6; --color-identity-6-ink: #0e7490;
+	--color-identity-7-weak: #fdf3c7; --color-identity-7-ink: #a16207;
+	--color-identity-8-weak: #e8eaf0; --color-identity-8-ink: #475569;
+
+	--color-illus-mint-1: #e3f3ea;
+	--color-illus-mint-2: #b5dfc8;
+	--color-illus-mint-3: #79bf9b;
+	--color-illus-mint-4: #4f9c77;
+	--color-illus-gold-1: #f6e3a1;
+	--color-illus-gold-2: #d2ad52;
+	--color-illus-gold-3: #9c7a2e;
+	--color-illus-silver-1: #f1f2f3;
+	--color-illus-silver-2: #b9bdc2;
+	--color-illus-card: #1f2937;
+	--color-illus-leaf-1: #6faa3e;
+	--color-illus-leaf-2: #3f7d2c;
+	--color-illus-block: #ffffff;
+	--color-illus-shadow: rgb(31 41 55 / 0.1);
+
+	--radius-btn: 0.625rem;
+
+	--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.035);
+	--shadow: 0 1px 2px 0 rgb(0 0 0 / 0.035);
+	--shadow-md: 0 1px 2px 0 rgb(0 0 0 / 0.035), 0 2px 6px -3px rgb(0 0 0 / 0.08);
+	--shadow-lg: 0 1px 2px 0 rgb(0 0 0 / 0.035), 0 2px 6px -3px rgb(0 0 0 / 0.08);
+	--shadow-xl: 0 24px 48px -16px rgb(0 0 0 / 0.15);
+
+	--animate-popover-in: popover-in 140ms ease-out;
+	--animate-popover-out: popover-out 100ms ease-in;
+
+	@keyframes popover-in {
+		from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+		to { opacity: 1; transform: none; }
+	}
+	@keyframes popover-out {
+		from { opacity: 1; }
+		to { opacity: 0; transform: translateY(-2px) scale(0.98); }
+	}
+}
+
+:root:where([data-scheme="dark"]) {
+	--color-background: oklch(14.5% 0 0);
+	--color-surface: oklch(20.5% 0 0);
+	--color-raised: oklch(20.5% 0 0);
+	--color-inset: rgb(255 255 255 / 0.05);
+	--color-hero: oklch(18% 0.004 160);
+	--color-primary: oklch(97% 0 0);
+	--color-secondary: oklch(70.8% 0 0);
+	--color-tertiary: oklch(55.6% 0 0);
+	--color-border-weak: rgb(255 255 255 / 0.08);
+	--color-border: rgb(255 255 255 / 0.14);
+	--color-border-strong: rgb(255 255 255 / 0.45);
+
+	--color-accent: #40916c;
+	--color-accent-ink: #74c69d;
+	--color-accent-soft: rgb(116 198 157 / 0.14);
+	--color-btn: #40916c;
+	--color-btn-hover: #4aa37a;
+	--color-focus-ring: #74c69d;
+
+	--color-success: #3fb27f;
+	--color-success-ink: #6fd3a2;
+	--color-success-weak: rgb(63 178 127 / 0.16);
+	--color-warning: #e0a63a;
+	--color-warning-ink: #f2c46b;
+	--color-warning-weak: rgb(224 166 58 / 0.16);
+	--color-error: #e06060;
+	--color-error-ink: #ff8f8a;
+	--color-error-weak: rgb(224 96 96 / 0.16);
+
+	--color-identity-1-weak: rgb(59 130 246 / 0.2); --color-identity-1-ink: #93c5fd;
+	--color-identity-2-weak: rgb(249 115 22 / 0.2); --color-identity-2-ink: #fdba74;
+	--color-identity-3-weak: rgb(34 197 94 / 0.2); --color-identity-3-ink: #86efac;
+	--color-identity-4-weak: rgb(168 85 247 / 0.2); --color-identity-4-ink: #d8b4fe;
+	--color-identity-5-weak: rgb(236 72 153 / 0.2); --color-identity-5-ink: #f9a8d4;
+	--color-identity-6-weak: rgb(6 182 212 / 0.2); --color-identity-6-ink: #67e8f9;
+	--color-identity-7-weak: rgb(234 179 8 / 0.2); --color-identity-7-ink: #fde047;
+	--color-identity-8-weak: rgb(148 163 184 / 0.2); --color-identity-8-ink: #cbd5e1;
+
+	--color-illus-mint-1: #1f3a2e;
+	--color-illus-mint-2: #3f7a5d;
+	--color-illus-mint-3: #5fa483;
+	--color-illus-mint-4: #7fc4a1;
+	--color-illus-gold-1: #e9cf7f;
+	--color-illus-gold-2: #b8913c;
+	--color-illus-gold-3: #7d5f22;
+	--color-illus-silver-1: #d7dadd;
+	--color-illus-silver-2: #8d939a;
+	--color-illus-card: #0b1220;
+	--color-illus-leaf-1: #5f9a36;
+	--color-illus-leaf-2: #366c26;
+	--color-illus-block: oklch(26% 0 0);
+	--color-illus-shadow: rgb(0 0 0 / 0.35);
+
+	--shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+	--shadow: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+	--shadow-md: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+	--shadow-lg: 0 1px 2px 0 rgb(0 0 0 / 0.35), 0 6px 16px -6px rgb(0 0 0 / 0.45);
+	--shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.7);
+
+	color-scheme: dark;
+}
+
+@layer base {
+	*,
+	::before,
+	::after {
+		border-color: var(--color-border);
+	}
+	html {
+		-webkit-text-size-adjust: 100%;
+	}
+	body {
+		background: var(--color-background);
+		color: var(--color-primary);
+		font-family: var(--font-sans);
+		-webkit-font-smoothing: antialiased;
+	}
+	button {
+		cursor: pointer;
+	}
+}

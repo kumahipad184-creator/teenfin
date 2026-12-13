@@ -1,0 +1,159 @@
+import React, { useEffect, useState } from "react";
+import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
+import { Toaster } from "./components/Toast";
+import { Shell } from "./components/Shell";
+import { LangProvider, type Lang } from "./lib/i18n";
+import { useProfile, send } from "./lib/api";
+import { useSession } from "./lib/auth";
+import { Skeleton } from "./lib/ui";
+import DashboardPage from "./pages/DashboardPage";
+import AcademyPage from "./pages/AcademyPage";
+import ModulePage from "./pages/ModulePage";
+import LessonPage from "./pages/LessonPage";
+import QuizPage from "./pages/QuizPage";
+import ExercisePage from "./pages/ExercisePage";
+import AchievementsPage from "./pages/AchievementsPage";
+import ProfilePage from "./pages/ProfilePage";
+import SettingsPage from "./pages/SettingsPage";
+import WelcomePage from "./pages/WelcomePage";
+import AuthPage from "./pages/AuthPage";
+
+function applyTheme(theme: string) {
+	const root = document.documentElement;
+	if (theme === "light" || theme === "dark") {
+		root.dataset.scheme = theme;
+	} else {
+		root.dataset.scheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+	}
+}
+
+function ScrollTop() {
+	const { pathname } = useLocation();
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, [pathname]);
+	return null;
+}
+
+function Loading() {
+	return (
+		<div className="mx-auto max-w-5xl space-y-4 px-4 py-10">
+			<Skeleton className="h-8 w-48" />
+			<Skeleton className="h-40 w-full" />
+			<Skeleton className="h-24 w-full" />
+		</div>
+	);
+}
+
+const LANG_KEY = "teenfin.lang";
+function savedLang(): Lang | null {
+	try {
+		const v = localStorage.getItem(LANG_KEY);
+		return v === "ru" || v === "en" ? v : null;
+	} catch {
+		return null;
+	}
+}
+
+function SignedIn({ langOverride, setLangOverride }: { langOverride: Lang | null; setLangOverride: (l: Lang) => void }) {
+	const qc = useQueryClient();
+	const { data, isLoading, isError } = useProfile();
+	const user = data?.user ?? null;
+	const lang: Lang = langOverride ?? user?.lang ?? "ru";
+
+	useEffect(() => {
+		if (user) applyTheme(user.theme);
+	}, [user?.theme]);
+
+	useEffect(() => {
+		document.documentElement.lang = lang;
+	}, [lang]);
+
+	const setLang = async (l: Lang) => {
+		setLangOverride(l);
+		try {
+			await send("/app-api/profile", "PATCH", { lang: l });
+			qc.invalidateQueries({ queryKey: ["profile"] });
+		} catch {
+			/* keep the local choice */
+		}
+	};
+
+	if (isError) {
+		return (
+			<div className="mx-auto max-w-md px-4 py-16 text-center text-sm text-secondary">
+				{lang === "ru" ? "Не удалось связаться с сервером. Обнови страницу." : "Couldn't reach the server. Please refresh the page."}
+			</div>
+		);
+	}
+	if (isLoading || !data) return <Loading />;
+
+	return (
+		<LangProvider lang={lang} setLang={setLang}>
+			{user && !user.onboarded ? (
+				<WelcomePage user={user} onLang={setLang} />
+			) : (
+				<Shell stats={data.stats} next={data.next} onLang={setLang}>
+					<ScrollTop />
+					<Routes>
+						<Route path="/" element={<DashboardPage />} />
+						<Route path="/academy" element={<AcademyPage />} />
+						<Route path="/academy/:slug" element={<ModulePage />} />
+						<Route path="/lesson/:id" element={<LessonPage />} />
+						<Route path="/lesson/:id/quiz" element={<QuizPage />} />
+						<Route path="/lesson/:id/exercise" element={<ExercisePage />} />
+						<Route path="/achievements" element={<AchievementsPage />} />
+						<Route path="/profile" element={<ProfilePage />} />
+						<Route path="/settings" element={<SettingsPage />} />
+						<Route path="*" element={<DashboardPage />} />
+					</Routes>
+				</Shell>
+			)}
+		</LangProvider>
+	);
+}
+
+function Root() {
+	const session = useSession();
+	const qc = useQueryClient();
+	const [langOverride, setLangOverrideState] = useState<Lang | null>(savedLang);
+	const setLangOverride = (l: Lang) => {
+		setLangOverrideState(l);
+		try {
+			localStorage.setItem(LANG_KEY, l);
+		} catch {
+			/* ignore */
+		}
+	};
+
+	// A different person signed in (or out): drop every cached answer.
+	const userId = session?.user.id ?? null;
+	useEffect(() => {
+		qc.clear();
+	}, [userId]);
+
+	useEffect(() => {
+		if (!session) applyTheme("system");
+	}, [session]);
+
+	if (session === undefined) return <Loading />;
+	if (!session) {
+		const lang = langOverride ?? "ru";
+		return (
+			<LangProvider lang={lang} setLang={setLangOverride}>
+				<AuthPage onLang={setLangOverride} />
+			</LangProvider>
+		);
+	}
+	return <SignedIn key={userId} langOverride={langOverride} setLangOverride={setLangOverride} />;
+}
+
+export default function App() {
+	return (
+		<BrowserRouter>
+			<Root />
+			<Toaster position="top-center" />
+		</BrowserRouter>
+	);
+}
