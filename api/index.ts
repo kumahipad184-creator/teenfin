@@ -1,6 +1,6 @@
 // Vercel serverless function. vercel.json sends every /app-api/* request here
 // as /api?path=<rest>; we turn it back into /app-api/<rest> for the Hono app.
-import app from "../server/app";
+import app from "../server/app.js";
 
 async function handler(request: Request): Promise<Response> {
 	const url = new URL(request.url);

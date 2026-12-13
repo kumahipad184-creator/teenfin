@@ -1,8 +1,8 @@
 // TeenFin API — the same routes as the Glide version, now on Postgres (Supabase)
 // with sign-in through Supabase Auth.
 import { Hono } from "hono";
-import { sql } from "./db";
-import { getUser, type AppUser } from "./auth";
+import { sql } from "./db.js";
+import { getUser, type AppUser } from "./auth.js";
 
 const app = new Hono();
 
