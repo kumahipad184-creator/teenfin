@@ -45,7 +45,7 @@ export function Shell({
 
 	return (
 		<div className="min-h-dvh bg-background text-primary">
-			<header className="sticky top-0 z-30 border-b border-border-weak bg-background">
+			<header className="fixed inset-x-0 top-0 z-40 border-b border-border-weak bg-background pt-[env(safe-area-inset-top)] [transform:translateZ(0)]">
 				<div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-[4.5rem] md:px-8">
 					<Logo />
 					<nav className="hidden items-center gap-1 md:flex">
@@ -81,12 +81,13 @@ export function Shell({
 					</div>
 				</div>
 			</header>
+			<div aria-hidden className="h-[calc(4rem+env(safe-area-inset-top))] md:h-[calc(4.5rem+env(safe-area-inset-top))]" />
 
 			<main className="min-w-0 pb-24 md:pb-12">{children}</main>
 
 			<Assistant />
 
-			<nav className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-border-weak bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
+			<nav className="fixed inset-x-0 bottom-0 z-40 [transform:translateZ(0)] grid grid-cols-4 border-t border-border-weak bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
 				{items.map((it) => (
 					<NavLink
 						key={it.to}
