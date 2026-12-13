@@ -74,3 +74,10 @@ export function rewardToast(xp: number, achievements: NewAchievement[], lang: La
 		toast.success(`${lang === "ru" ? "Новое достижение" : "New achievement"}: ${lang === "ru" ? a.title_ru : a.title_en}`);
 	}
 }
+
+/** Scrolls the page area (the part between the header and the bottom menu). */
+export function scrollPageTop(smooth = false) {
+	const el = document.getElementById("app-scroll");
+	if (el) el.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+	else window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
+}

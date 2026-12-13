@@ -44,8 +44,8 @@ export function Shell({
 	const cta = next ? (next.read ? `/lesson/${next.id}/quiz` : `/lesson/${next.id}`) : "/academy";
 
 	return (
-		<div className="min-h-dvh bg-background text-primary">
-			<header className="fixed inset-x-0 top-0 z-40 border-b border-border-weak bg-background [transform:translateZ(0)] before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-[100vh] before:bg-background">
+		<div className="flex h-dvh flex-col overflow-hidden bg-background text-primary">
+			<header className="relative z-40 shrink-0 border-b border-border-weak bg-background">
 				<div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 md:h-[4.5rem] md:px-8">
 					<Logo />
 					<nav className="hidden items-center gap-1 md:flex">
@@ -81,13 +81,12 @@ export function Shell({
 					</div>
 				</div>
 			</header>
-			<div aria-hidden className="h-16 md:h-[4.5rem]" />
 
-			<main className="min-w-0 pb-24 md:pb-12">{children}</main>
+			<main id="app-scroll" className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain pb-6 md:pb-12">{children}</main>
 
 			<Assistant />
 
-			<nav className="fixed inset-x-0 bottom-0 z-40 [transform:translateZ(0)] grid grid-cols-4 border-t border-border-weak bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
+			<nav className="relative z-40 grid shrink-0 grid-cols-4 border-t border-border-weak bg-surface pb-[env(safe-area-inset-bottom)] md:hidden">
 				{items.map((it) => (
 					<NavLink
 						key={it.to}

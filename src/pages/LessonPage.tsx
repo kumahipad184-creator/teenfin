@@ -121,7 +121,7 @@ export default function LessonPage() {
 				</article>
 
 				<aside className="hidden xl:block">
-					<nav className="sticky top-24 space-y-1 border-l border-border-weak pl-4 text-sm">
+					<nav className="sticky top-8 space-y-1 border-l border-border-weak pl-4 text-sm">
 						{toc.map((h) => (
 							<a key={h.id} href={`#${h.id}`} className="block py-1 text-tertiary hover:text-primary">
 								{h.text}

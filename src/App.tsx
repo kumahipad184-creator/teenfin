@@ -6,7 +6,7 @@ import { Shell } from "./components/Shell";
 import { LangProvider, type Lang } from "./lib/i18n";
 import { useProfile, send, get } from "./lib/api";
 import { useSession } from "./lib/auth";
-import { Skeleton } from "./lib/ui";
+import { Skeleton, scrollPageTop } from "./lib/ui";
 import DashboardPage from "./pages/DashboardPage";
 const AcademyPage = React.lazy(() => import("./pages/AcademyPage"));
 const ModulePage = React.lazy(() => import("./pages/ModulePage"));
@@ -27,7 +27,7 @@ function applyTheme(_theme?: string) {
 function ScrollTop() {
 	const { pathname } = useLocation();
 	useEffect(() => {
-		window.scrollTo(0, 0);
+		scrollPageTop();
 	}, [pathname]);
 	return null;
 }

@@ -8,7 +8,7 @@ import { LessonHeader } from "../components/LessonHeader";
 import { useI18n } from "../lib/i18n";
 import { send, type NewAchievement } from "../lib/api";
 import { useLesson } from "../lib/useLesson";
-import { rewardToast } from "../lib/ui";
+import { rewardToast, scrollPageTop } from "../lib/ui";
 import { LessonLoading, LessonMissing } from "./LessonPage";
 
 type Question = { id: string; position: number; question_ru: string; question_en: string; options_ru: string[]; options_en: string[] };
@@ -52,7 +52,7 @@ export default function QuizPage() {
 			const r: Graded = await send(`/app-api/lessons/${id}/quiz`, "POST", { answers });
 			setGraded(r);
 			rewardToast(r.xp, r.achievements, lang);
-			window.scrollTo({ top: 0, behavior: "smooth" });
+			scrollPageTop(true);
 			await qc.invalidateQueries();
 		} catch {
 			toast.error(t("error_generic"));
@@ -64,7 +64,7 @@ export default function QuizPage() {
 	const retry = () => {
 		setAnswers({});
 		setGraded(null);
-		window.scrollTo({ top: 0, behavior: "smooth" });
+		scrollPageTop(true);
 	};
 
 	const best = quiz?.attempts.length ? Math.max(...quiz.attempts.map((a) => a.correct_count)) : null;
@@ -141,7 +141,7 @@ export default function QuizPage() {
 			</ol>
 
 			{!graded && questions.length > 0 && (
-				<div className="sticky bottom-20 mt-6 flex items-center justify-between gap-3 rounded-2xl border border-border bg-raised p-3 shadow-lg md:bottom-4">
+				<div className="sticky bottom-4 mt-6 flex items-center justify-between gap-3 rounded-2xl border border-border bg-raised p-3 shadow-lg">
 					<span className="pl-2 text-sm text-secondary tabular-nums">
 						{t("answered")}: {answeredCount}/{questions.length}
 					</span>
