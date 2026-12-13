@@ -307,7 +307,19 @@ app.get("/app-api/achievements", async (c) => {
 
 registerAssistant(app, ensureUser);
 
-app.get("/app-api/health", (c) => c.json({ ok: true }));
+app.get("/app-api/health", async (c) => {
+	// Region info helps pick the right Vercel region (no secrets here).
+	let dbHost = "";
+	try {
+		dbHost = new URL(process.env.DATABASE_URL ?? "").hostname.split(".")[0];
+	} catch {}
+	const t0 = Date.now();
+	await sql`SELECT 1`;
+	const first = Date.now() - t0;
+	const t1 = Date.now();
+	await sql`SELECT 1`;
+	return c.json({ ok: true, fn: process.env.VERCEL_REGION ?? "", db: dbHost, dbFirstMs: first, dbPingMs: Date.now() - t1 });
+});
 
 app.onError((err, c) => {
 	console.error(err);
