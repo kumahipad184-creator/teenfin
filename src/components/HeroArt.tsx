@@ -1,10 +1,10 @@
 import React from "react";
 
-// Original illustration: a mint glass piggy bank on a pedestal, a stack of coins,
-// a bank card and a plant. Colors come from theme tokens so it works in light and dark.
+// Original illustration: a modern green wallet with cards peeking out, a stack of coins,
+// a small growth badge and leaves. Colors come from theme tokens.
 const v = (name: string) => `var(--color-${name})`;
 
-function Coin({ x, y, rx = 46, ry = 12, depth = 9 }: { x: number; y: number; rx?: number; ry?: number; depth?: number }) {
+function Coin({ x, y, rx = 40, ry = 11, depth = 8 }: { x: number; y: number; rx?: number; ry?: number; depth?: number }) {
 	return (
 		<g>
 			<path d={`M ${x - rx} ${y} v ${depth} a ${rx} ${ry} 0 0 0 ${rx * 2} 0 v ${-depth}`} fill="url(#goldEdge)" />
@@ -14,18 +14,48 @@ function Coin({ x, y, rx = 46, ry = 12, depth = 9 }: { x: number; y: number; rx?
 	);
 }
 
+function Sparkle({ x, y, s = 1, color }: { x: number; y: number; s?: number; color: string }) {
+	return (
+		<path
+			transform={`translate(${x} ${y}) scale(${s})`}
+			d="M0 -12 C1.5 -3 3 -1.5 12 0 C3 1.5 1.5 3 0 12 C-1.5 3 -3 1.5 -12 0 C-3 -1.5 -1.5 -3 0 -12 Z"
+			fill={color}
+		/>
+	);
+}
+
+function BankCard({ fill, stripe, chip = true }: { fill: string; stripe: string; chip?: boolean }) {
+	return (
+		<g>
+			<rect width="210" height="132" rx="16" fill={fill} />
+			<rect width="210" height="132" rx="16" fill="url(#cardGloss)" />
+			{chip && <rect x="22" y="40" width="34" height="26" rx="6" fill={v("illus-gold-1")} stroke={v("illus-gold-2")} strokeWidth="1.5" />}
+			<rect x="22" y="92" width="96" height="9" rx="4.5" fill={stripe} />
+			<circle cx="170" cy="34" r="12" fill={stripe} />
+			<circle cx="184" cy="34" r="12" fill={stripe} fillOpacity="0.6" />
+		</g>
+	);
+}
+
 export function HeroArt({ className = "" }: { className?: string }) {
 	return (
-		<svg viewBox="0 0 640 520" className={className} role="img" aria-label="Piggy bank, coins, bank card and a plant">
+		<svg viewBox="0 0 640 520" className={className} role="img" aria-label="Wallet with bank cards, coins and a growth chart">
 			<defs>
-				<linearGradient id="pigBody" x1="0" y1="0" x2="1" y2="1">
-					<stop offset="0" style={{ stopColor: v("illus-mint-1") }} />
-					<stop offset="0.55" style={{ stopColor: v("illus-mint-2") }} />
-					<stop offset="1" style={{ stopColor: v("illus-mint-3") }} />
+				<linearGradient id="walletFront" x1="0" y1="0" x2="1" y2="1">
+					<stop offset="0" style={{ stopColor: v("illus-mint-3") }} />
+					<stop offset="1" style={{ stopColor: v("illus-mint-4") }} />
 				</linearGradient>
-				<linearGradient id="pigShade" x1="0" y1="0" x2="0" y2="1">
-					<stop offset="0" style={{ stopColor: v("illus-mint-3"), stopOpacity: 0 }} />
-					<stop offset="1" style={{ stopColor: v("illus-mint-4"), stopOpacity: 0.55 }} />
+				<linearGradient id="walletBack" x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0" style={{ stopColor: v("illus-mint-4") }} />
+					<stop offset="1" style={{ stopColor: v("illus-mint-5") }} />
+				</linearGradient>
+				<linearGradient id="strap" x1="0" y1="0" x2="0" y2="1">
+					<stop offset="0" style={{ stopColor: v("illus-mint-4") }} />
+					<stop offset="1" style={{ stopColor: v("illus-mint-5") }} />
+				</linearGradient>
+				<linearGradient id="cardGloss" x1="0" y1="0" x2="1" y2="1">
+					<stop offset="0" stopColor="#ffffff" stopOpacity="0.45" />
+					<stop offset="0.5" stopColor="#ffffff" stopOpacity="0" />
 				</linearGradient>
 				<linearGradient id="goldFace" x1="0" y1="0" x2="1" y2="1">
 					<stop offset="0" style={{ stopColor: v("illus-gold-1") }} />
@@ -36,85 +66,78 @@ export function HeroArt({ className = "" }: { className?: string }) {
 					<stop offset="0.5" style={{ stopColor: v("illus-gold-2") }} />
 					<stop offset="1" style={{ stopColor: v("illus-gold-3") }} />
 				</linearGradient>
-				<linearGradient id="silverFace" x1="0" y1="0" x2="1" y2="1">
-					<stop offset="0" style={{ stopColor: v("illus-silver-1") }} />
-					<stop offset="1" style={{ stopColor: v("illus-silver-2") }} />
-				</linearGradient>
-				<linearGradient id="cardFace" x1="0" y1="0" x2="1" y2="1">
-					<stop offset="0" style={{ stopColor: v("illus-card"), stopOpacity: 0.85 }} />
-					<stop offset="1" style={{ stopColor: v("illus-card") }} />
-				</linearGradient>
 				<radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
 					<stop offset="0" style={{ stopColor: v("illus-mint-1") }} />
 					<stop offset="1" style={{ stopColor: v("illus-mint-1"), stopOpacity: 0 }} />
 				</radialGradient>
 			</defs>
 
-			<circle cx="340" cy="250" r="250" fill="url(#glow)" />
+			{/* soft background glow */}
+			<ellipse cx="330" cy="270" rx="290" ry="230" fill="url(#glow)" />
 
+			{/* leaves behind the wallet */}
 			<g>
-				<path d="M520 250 C 470 170, 470 100, 520 40 C 545 110, 545 180, 520 250 Z" fill={v("illus-leaf-1")} />
-				<path d="M520 250 C 560 180, 610 150, 640 150 C 620 200, 580 240, 520 250 Z" fill={v("illus-leaf-2")} />
-				<path d="M515 255 C 455 210, 420 190, 380 195 C 410 240, 460 262, 515 255 Z" fill={v("illus-leaf-2")} />
-				<path d="M522 240 C 560 140, 600 90, 630 70 C 625 140, 590 200, 522 240 Z" fill={v("illus-leaf-1")} />
-				<path d="M520 250 L 520 60" stroke={v("illus-leaf-2")} strokeWidth="3" fill="none" />
-				<rect x="478" y="240" width="88" height="70" rx="12" fill={v("illus-block")} />
-				<rect x="478" y="240" width="88" height="14" rx="7" fill={v("illus-shadow")} />
+				<path d="M470 300 C 470 210, 520 150, 590 130 C 590 220, 545 280, 470 300 Z" fill={v("illus-leaf-1")} />
+				<path d="M470 300 C 520 240, 560 190, 590 130" fill="none" stroke={v("illus-leaf-2")} strokeWidth="3" strokeLinecap="round" />
+				<path d="M455 305 C 420 240, 425 175, 470 120 C 500 190, 495 255, 455 305 Z" fill={v("illus-leaf-2")} />
+				<path d="M455 305 C 455 240, 462 180, 470 120" fill="none" stroke={v("illus-mint-4")} strokeOpacity="0.5" strokeWidth="3" strokeLinecap="round" />
 			</g>
 
-			<rect x="430" y="330" width="210" height="190" fill={v("illus-block")} />
-			<rect x="430" y="330" width="210" height="8" fill={v("illus-shadow")} />
+			{/* shadow */}
+			<ellipse cx="330" cy="452" rx="200" ry="18" fill={v("illus-shadow")} />
 
-			<g transform="rotate(-24 540 300)">
-				<rect x="445" y="230" width="210" height="132" rx="16" fill="url(#cardFace)" />
-				<rect x="470" y="262" width="36" height="28" rx="6" fill="url(#goldFace)" />
-				<path d="M470 276 h36 M488 262 v28" stroke={v("illus-gold-3")} strokeWidth="1.5" opacity="0.6" />
+			{/* wallet back */}
+			<rect x="160" y="196" width="320" height="236" rx="36" fill="url(#walletBack)" />
+
+			{/* cards peeking out */}
+			<g transform="translate(190 92) rotate(-9)">
+				<BankCard fill={v("illus-pink-2")} stripe={v("illus-pink-3")} />
+			</g>
+			<g transform="translate(262 104) rotate(7)">
+				<BankCard fill={v("illus-mint-1")} stripe={v("illus-mint-3")} chip={false} />
 			</g>
 
-			<ellipse cx="300" cy="440" rx="180" ry="20" fill={v("illus-shadow")} />
+			{/* wallet front */}
+			<rect x="150" y="232" width="340" height="208" rx="36" fill="url(#walletFront)" />
+			<rect x="164" y="246" width="312" height="180" rx="26" fill="none" stroke="#ffffff" strokeOpacity="0.35" strokeWidth="2" strokeDasharray="7 7" />
+			<rect x="150" y="232" width="340" height="60" rx="30" fill="#ffffff" fillOpacity="0.08" />
 
+			{/* strap with clasp */}
+			<rect x="380" y="292" width="140" height="76" rx="38" fill="url(#strap)" />
+			<rect x="390" y="302" width="120" height="56" rx="28" fill="none" stroke="#ffffff" strokeOpacity="0.3" strokeWidth="2" strokeDasharray="6 6" />
+			<circle cx="480" cy="330" r="17" fill="url(#goldFace)" stroke={v("illus-gold-3")} strokeOpacity="0.5" strokeWidth="2" />
+			<circle cx="480" cy="330" r="7" fill={v("illus-gold-3")} fillOpacity="0.35" />
+
+			{/* coin stack */}
 			<g>
-				<rect x="190" y="370" width="44" height="64" rx="18" fill={v("illus-mint-3")} />
-				<rect x="250" y="384" width="40" height="54" rx="16" fill={v("illus-mint-2")} />
-				<rect x="340" y="384" width="40" height="54" rx="16" fill={v("illus-mint-2")} />
-				<rect x="390" y="370" width="44" height="64" rx="18" fill={v("illus-mint-3")} />
-				<path d="M438 270 c 24 -6 28 22 10 24 c -14 1 -12 -18 4 -16" fill="none" stroke={v("illus-mint-3")} strokeWidth="7" strokeLinecap="round" />
-				<ellipse cx="310" cy="290" rx="135" ry="112" fill="url(#pigBody)" />
-				<ellipse cx="310" cy="290" rx="135" ry="112" fill="url(#pigShade)" />
-				<path d="M215 205 L 200 140 L 262 182 Z" fill={v("illus-mint-2")} />
-				<path d="M222 196 L 213 158 L 250 184 Z" fill={v("illus-mint-3")} opacity="0.55" />
-				<path d="M300 182 L 318 128 L 352 190 Z" fill={v("illus-mint-2")} />
-				<rect x="290" y="186" width="70" height="12" rx="6" fill={v("illus-mint-4")} opacity="0.7" />
-				<ellipse cx="190" cy="300" rx="44" ry="50" fill={v("illus-mint-2")} />
-				<ellipse cx="190" cy="300" rx="44" ry="50" fill="url(#pigShade)" opacity="0.6" />
-				<ellipse cx="176" cy="296" rx="8" ry="13" fill={v("illus-mint-4")} />
-				<ellipse cx="204" cy="296" rx="8" ry="13" fill={v("illus-mint-4")} />
-				<ellipse cx="232" cy="244" rx="8" ry="10" fill={v("illus-card")} />
-				<ellipse cx="292" cy="236" rx="9" ry="11" fill={v("illus-card")} />
-				<circle cx="235" cy="240" r="2.5" fill={v("illus-block")} />
-				<circle cx="295" cy="232" r="3" fill={v("illus-block")} />
-				<path d="M250 205 C 300 180, 370 185, 410 220" fill="none" stroke={v("illus-block")} strokeOpacity="0.7" strokeWidth="9" strokeLinecap="round" />
-				<ellipse cx="370" cy="330" rx="40" ry="18" fill={v("illus-block")} opacity="0.18" />
+				<Coin x={96} y={430} />
+				<Coin x={96} y={414} />
+				<Coin x={96} y={398} />
+				<Coin x={96} y={382} />
+				<Coin x={100} y={366} />
+				<Coin x={94} y={350} />
+				<g transform="translate(118 318) rotate(-22)">
+					<ellipse cx="0" cy="0" rx="26" ry="26" fill="url(#goldEdge)" />
+					<ellipse cx="-3" cy="-2" rx="24" ry="24" fill="url(#goldFace)" />
+					<path d="M-6 -10 h12 M-6 -3 h12 M0 -10 v22" stroke={v("illus-gold-3")} strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round" />
+				</g>
 			</g>
 
-			<g>
-				{[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
-					<Coin key={i} x={110 - (i % 2) * 3} y={460 - i * 13} />
-				))}
-				<ellipse cx="107" cy="369" rx="30" ry="6" fill="none" stroke={v("illus-gold-3")} strokeOpacity="0.3" />
-				<text x="107" y="373" textAnchor="middle" fontSize="13" fontWeight="700" fill={v("illus-gold-3")} opacity="0.65">
-					100
-				</text>
+			{/* growth badge */}
+			<g transform="translate(470 54)">
+				<rect width="140" height="86" rx="20" fill={v("illus-block")} />
+				<rect width="140" height="86" rx="20" fill="none" stroke={v("illus-mint-2")} strokeWidth="2" />
+				<rect x="18" y="52" width="14" height="18" rx="4" fill={v("illus-mint-2")} />
+				<rect x="40" y="42" width="14" height="28" rx="4" fill={v("illus-mint-3")} />
+				<rect x="62" y="30" width="14" height="40" rx="4" fill={v("illus-mint-4")} />
+				<circle cx="108" cy="36" r="18" fill={v("illus-pink-1")} />
+				<path d="M100 42 L108 32 L116 42 M108 32 V48" fill="none" stroke={v("illus-pink-3")} strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
 			</g>
 
-			<g>
-				<ellipse cx="250" cy="478" rx="56" ry="15" fill="url(#silverFace)" />
-				<ellipse cx="250" cy="478" rx="44" ry="11" fill="none" stroke={v("illus-silver-2")} strokeWidth="1.5" />
-				<text x="250" y="483" textAnchor="middle" fontSize="13" fontWeight="700" fill={v("illus-silver-2")}>
-					100
-				</text>
-				<Coin x={380} y={470} rx={40} ry={11} depth={7} />
-			</g>
+			{/* sparkles */}
+			<Sparkle x={150} y={150} s={1.1} color={v("illus-pink-2")} />
+			<Sparkle x={420} y={70} s={0.7} color={v("illus-mint-3")} />
+			<Sparkle x={560} y={240} s={0.8} color={v("illus-pink-2")} />
 		</svg>
 	);
 }

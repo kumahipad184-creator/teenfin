@@ -6,30 +6,30 @@
 @theme static {
 	--font-sans: "Nunito", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-	--color-background: #fbf7eb;
-	--color-surface: #fffdf7;
-	--color-raised: #fffdf7;
-	--color-inset: rgb(120 100 60 / 0.06);
-	--color-hero: #e3f2df;
+	--color-background: #f4efdf;
+	--color-surface: #fdfaf0;
+	--color-raised: #fdfaf0;
+	--color-inset: rgb(60 90 50 / 0.07);
+	--color-hero: #cfe6ca;
 	--color-primary: oklch(21.6% 0.006 56.043);
 	--color-secondary: oklch(44.4% 0.011 73.639);
 	--color-tertiary: oklch(55.3% 0.013 58.071);
-	--color-border-weak: #f2ecdc;
-	--color-border: #e9e0cb;
+	--color-border-weak: #e9e1cc;
+	--color-border: #ddd2b8;
 	--color-border-strong: rgb(28 25 23 / 0.3);
 
-	--color-accent: #f2b0b6;
-	--color-accent-fg: #5e1d2b;
-	--color-accent-ink: #b5475b;
-	--color-accent-soft: #fbe4e5;
-	--color-btn: #f2b0b6;
-	--color-btn-fg: #5e1d2b;
-	--color-btn-hover: #eca0a8;
-	--color-focus-ring: #9fd09d;
+	--color-accent: #5f9f6c;
+	--color-accent-fg: #ffffff;
+	--color-accent-ink: #2e6b3d;
+	--color-accent-soft: #d9ecd5;
+	--color-btn: #4f8f5e;
+	--color-btn-fg: #ffffff;
+	--color-btn-hover: #437f51;
+	--color-focus-ring: #e3929c;
 
-	--color-success: #8cc48b;
+	--color-success: #5f9f6c;
 	--color-success-ink: #1d7a4f;
-	--color-success-weak: #e3f2df;
+	--color-success-weak: #d9ecd5;
 	--color-warning: #d9961a;
 	--color-warning-ink: #a35f00;
 	--color-warning-weak: #fcefd6;
@@ -47,19 +47,23 @@
 	--color-identity-7-weak: #fdf3c7; --color-identity-7-ink: #a16207;
 	--color-identity-8-weak: #e8eaf0; --color-identity-8-ink: #475569;
 
-	--color-illus-mint-1: #fde6e7;
-	--color-illus-mint-2: #f9d0d3;
-	--color-illus-mint-3: #f2b0b6;
-	--color-illus-mint-4: #e48d97;
+	--color-illus-mint-1: #dcefd8;
+	--color-illus-mint-2: #a8d2a3;
+	--color-illus-mint-3: #6fae75;
+	--color-illus-mint-4: #3f7e4d;
+	--color-illus-mint-5: #2c5f39;
+	--color-illus-pink-1: #fbe1e4;
+	--color-illus-pink-2: #f0a9b1;
+	--color-illus-pink-3: #c96a78;
 	--color-illus-gold-1: #f6e3a1;
 	--color-illus-gold-2: #d2ad52;
 	--color-illus-gold-3: #9c7a2e;
 	--color-illus-silver-1: #f1f2f3;
 	--color-illus-silver-2: #b9bdc2;
 	--color-illus-card: #9fd09d;
-	--color-illus-leaf-1: #b3d9b1;
-	--color-illus-leaf-2: #8cc48b;
-	--color-illus-block: #ffffff;
+	--color-illus-leaf-1: #9fcf9b;
+	--color-illus-leaf-2: #78b77a;
+	--color-illus-block: #fdfaf0;
 	--color-illus-shadow: rgb(31 41 55 / 0.1);
 
 	--radius-btn: 9999px;
